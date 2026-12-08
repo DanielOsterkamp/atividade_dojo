@@ -15,8 +15,9 @@ import java.util.Map;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Lutador {
+    private long id;
     private String nome;
-    private String elemento;
+    private Elemento elemento;
     Map<String, Integer> habilidades = new HashMap<>();
     private List<String> ordemDeCombate = new ArrayList<>();
 

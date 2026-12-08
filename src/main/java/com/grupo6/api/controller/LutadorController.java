@@ -4,7 +4,9 @@ import com.grupo6.api.Response.*;
 import com.grupo6.api.Service.EquipeService;
 import com.grupo6.api.Service.LutadorService;
 import com.grupo6.api.domain.Equipe;
+import com.grupo6.api.domain.Lutador;
 import com.grupo6.api.request.adicinarLutador;
+import com.grupo6.api.request.adicionarLutador;
 import lombok.RequiredArgsConstructor;
 import org.apache.coyote.Response;
 import org.springframework.http.ResponseEntity;
@@ -26,18 +28,18 @@ public class LutadorController {
     }
 
     @PostMapping("/equipes/{id}")
-    ResponseEntity<AdicionarLutadorResponse> adicionar(@RequestBody adicinarLutador adicinarLutador) {
-        return ResponseEntity.ok(lutadorService.adiconar(adicinarLutador););
+    ResponseEntity<AdicionarLutadorResponse> adicionar(@RequestBody Lutador adicinarLutador) {
+        return ResponseEntity.ok(lutadorService.adiconar(adicinarLutador));
     }
 
     @GetMapping("/equipes/lutadores")
     ResponseEntity<ListarLutadoresResponse> listar() {
-        return ResponseEntity.ok();
+        return ResponseEntity.ok(lutadorService.listar());
     }
 
     @GetMapping("/lutadores/{id}")
-    ResponseEntity<BuscarLutadorPorId> buscarPorId() {
-        return ResponseEntity.ok();
+    ResponseEntity<BuscarLutadorPorId> buscarPorId(@RequestBody Long id) {
+        return ResponseEntity.ok(lutadorService.buscarPorId(id));
     }
 
     @PutMapping("/lutadores/{id}")

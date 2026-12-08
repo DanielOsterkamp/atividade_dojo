@@ -1,6 +1,7 @@
 package com.grupo6.api.Response;
 
 
+import com.grupo6.api.domain.Lutador;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
@@ -9,6 +10,5 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class BuscarLutadorPorId {
-    private long id;
-    private String nome;
+    private Lutador lutador;
 }
