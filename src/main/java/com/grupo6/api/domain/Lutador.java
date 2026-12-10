@@ -19,6 +19,6 @@ public class Lutador {
     private String nome;
     private Elemento elemento;
     Map<String, Integer> habilidades = new HashMap<>();
-    private List<String> ordemDeCombate = new ArrayList<>();
+    private List<String> ordemCombate = new ArrayList<>();
 
 }

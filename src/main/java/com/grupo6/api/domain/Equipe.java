@@ -8,7 +8,8 @@ import java.util.ArrayList;
 @Getter
 @Setter
 public class Equipe {
-
+    String nome;
+    String teamKey;
     private Long id;
     private ArrayList<Lutador> lutadores;
 

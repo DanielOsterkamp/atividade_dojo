@@ -5,10 +5,8 @@ import com.grupo6.api.Service.EquipeService;
 import com.grupo6.api.Service.LutadorService;
 import com.grupo6.api.domain.Equipe;
 import com.grupo6.api.domain.Lutador;
-import com.grupo6.api.request.adicinarLutador;
-import com.grupo6.api.request.adicionarLutador;
+import com.grupo6.api.request.AlterarLutadorRequest;
 import lombok.RequiredArgsConstructor;
-import org.apache.coyote.Response;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -38,23 +36,23 @@ public class LutadorController {
     }
 
     @GetMapping("/lutadores/{id}")
-    ResponseEntity<BuscarLutadorPorId> buscarPorId(@RequestBody Long id) {
-        return ResponseEntity.ok(lutadorService.buscarPorId(id));
+    ResponseEntity<BuscarLutadorPorId> buscarPorId(@PathVariable("id") Long id) {
+        return ResponseEntity.ofNullable(lutadorService.buscarPorId(id));
     }
 
     @PutMapping("/lutadores/{id}")
-    ResponseEntity<AlterarLutadorResponse> alterar() {
-        return ResponseEntity.ok();
+    ResponseEntity<AlterarLutadorResponse> alterar(@PathVariable("id") Long id, @RequestBody AlterarLutadorRequest lutador) {
+        return ResponseEntity.ofNullable(lutadorService.alterar(id, lutador));
     }
 
     @PutMapping("/lutadores/ordem-combate")
-    ResponseEntity<OrdemCombateResponse> ordemCombate() {
-        return ResponseEntity.ok();
+    ResponseEntity<OrdemCombateResponse> ordemCombate(@RequestBody Lutador lutador) {
+        return ResponseEntity.ofNullable(lutadorService.ordemCombate(lutador));
     }
 
     @DeleteMapping("/equipes/{id}")
-    ResponseEntity<DeleteResponse> DeletarEquipe() {
-        return ResponseEntity.ok();
+    ResponseEntity<DeleteResponse> DeletarEquipe(@PathVariable("id") Long id) {
+        return ResponseEntity.ofNullable(equipeService.deletarEquipe(id));
     }
 
 }
