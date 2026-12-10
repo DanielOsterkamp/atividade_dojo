@@ -9,18 +9,10 @@ import java.net.http.HttpResponse;
 
 public class EnviarEquipe {
 
-    private static final String ARENA =
-            "https://qz489507-8080.brs.devtunnels.ms";
+    private static final String ARENA = "https://qz489507-8080.brs.devtunnels.ms";
 
     public static void main(String[] args) throws Exception {
         String teamKey = System.getenv("TEAM_KEY");
-
-        if (teamKey == null || !teamKey.matches("[a-zA-Z0-9_-]{4,40}")) {
-            System.out.println(
-                    "Configure TEAM_KEY com 4 a 40 letras, números, hífens ou sublinhados."
-            );
-            return;
-        }
 
         JsonMapper mapper = JsonMapper.builder().build();
         String equipeJson = mapper.writeValueAsString(equipe);
